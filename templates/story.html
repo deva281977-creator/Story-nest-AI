@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>StoryNest AI - Your Story</title>
+
+</head>
+
+<body>
+
+    <h1>🌙 StoryNest AI</h1>
+
+    <h2>Hello {{ child_name }}! 👋</h2>
+
+    <hr>
+
+    <h2>✨ Your Personalized Story ✨</h2>
+
+    <div>
+        {{ story | replace('\n', '<br>') | safe }}
+    </div>
+
+    <br><br>
+
+    <a href="/">
+        ← Create Another Story
+    </a>
+
+</body>
+
+</html>

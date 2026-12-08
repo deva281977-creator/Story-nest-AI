@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StoryNest AI - Story</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">🌙 StoryNest AI</div>
+        <p>Your personalized bedtime story</p>
+    </header>
+
+    <div class="story-card">
+
+        <h2>✨ {{ story["child_name"] }}'s Story</h2>
+
+        <div class="story-info">
+
+            <p>🎂 <strong>Age:</strong> {{ story["age"] }}</p>
+
+            <p>🐰 <strong>Favorite Animal:</strong> {{ story["animal"] }}</p>
+
+            <p>🎨 <strong>Hobby:</strong> {{ story["hobby"] }}</p>
+
+            <p>🌟 <strong>Personality:</strong> {{ story["personality"] }}</p>
+
+            <p>😊 <strong>Mood:</strong> {{ story["mood"] }}</p>
+
+            <p>📖 <strong>Theme:</strong> {{ story["theme"] }}</p>
+
+        </div>
+
+        <div class="story-content">
+            {{ story["story"] | replace('\n', '<br>') | safe }}
+        </div>
+
+        <a href="/stories" class="back-button">
+            ← Back to My Stories
+        </a>
+
+    </div>
+
+    <footer>
+        <p>🌙 StoryNest AI • Every child deserves a story of their own.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

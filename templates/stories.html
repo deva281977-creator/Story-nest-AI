@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>StoryNest AI - My Stories</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <div class="logo">
+                🌙 StoryNest AI
+            </div>
+
+            <p>
+                Your collection of magical stories
+            </p>
+
+        </header>
+
+
+        <div class="story-card">
+
+            <h1>📚 My Stories</h1>
+
+            {% if stories %}
+
+                {% for story in stories %}
+
+                    <div class="history-item">
+
+                        <h2>
+                            ✨ {{ story["child_name"] }}'s Story
+                        </h2>
+
+                        <p>
+                            <strong>Theme:</strong>
+                            {{ story["theme"] }}
+                        </p>
+
+                        <p>
+                            <strong>Animal:</strong>
+                            {{ story["animal"] }}
+                        </p>
+
+                        <p>
+                            <strong>Created:</strong>
+                            {{ story["created_at"] }}
+                        </p>
+
+                        <details>
+
+                            <summary>
+                                📖 Read Story
+                            </summary>
+
+                            <div class="history-story">
+
+                                {{ story["story"]
+                                | replace('\n', '<br>')
+                                | safe }}
+
+                            </div>
+
+                        </details>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-message">
+
+                    <h2>🌙 No stories yet</h2>
+
+                    <p>
+                        Create your first personalized story!
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+            <a href="/" class="back-button">
+                ← Create New Story
+            </a>
+
+        </div>
+
+
+        <footer>
+
+            <p>
+                🌙 StoryNest AI • Every child deserves a story of their own.
+            </p>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

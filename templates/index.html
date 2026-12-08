@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StoryNest AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">🌙 StoryNest AI</div>
+
+            <p>
+                Create a magical bedtime story made just for your child.
+            </p>
+        </header>
+
+
+        <div class="card">
+
+            <h2>✨ Create Your Story</h2>
+
+            <p class="subtitle">
+                Tell us a little about your child
+            </p>
+
+
+            <form action="/generate" method="POST">
+
+                <div class="form-group">
+                    <label>Child Name</label>
+                    <input
+                        type="text"
+                        name="child_name"
+                        placeholder="Enter child's name"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Age</label>
+                    <input
+                        type="number"
+                        name="age"
+                        min="3"
+                        max="15"
+                        placeholder="Age"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Favorite Animal 🐰</label>
+                    <input
+                        type="text"
+                        name="animal"
+                        placeholder="Example: Rabbit"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Favorite Hobby 🎨</label>
+                    <input
+                        type="text"
+                        name="hobby"
+                        placeholder="Example: Drawing"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Personality 🌟</label>
+                    <input
+                        type="text"
+                        name="personality"
+                        placeholder="Example: Curious"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Mood 😊</label>
+
+                    <select name="mood">
+
+                        <option value="Happy">😊 Happy</option>
+                        <option value="Sad">😢 Sad</option>
+                        <option value="Excited">🤩 Excited</option>
+                        <option value="Calm">😌 Calm</option>
+                        <option value="Nervous">😟 Nervous</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label>Story Theme 📖</label>
+
+                    <select name="theme">
+
+                        <option value="Adventure">🚀 Adventure</option>
+                        <option value="Fantasy">🧚 Fantasy</option>
+                        <option value="Friendship">🤝 Friendship</option>
+                        <option value="Animals">🐻 Animals</option>
+                        <option value="Space">🌌 Space</option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit">
+                    ✨ Generate My Story
+                </button>
+<a href="/stories" class="history-button">
+    📚 My Stories
+</a>
+            </form>
+
+        </div>
+
+
+        <footer>
+            <p>🌙 StoryNest AI • Every child deserves a story of their own.</p>
+        </footer>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
